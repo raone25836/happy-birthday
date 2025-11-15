@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 December Birthday Wishes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --gold: #f59e0b; /* Tailwind yellow-500ish */
+      --soft-pink: #f9a8d4; /* Tailwind pink-300 */
+      --night: #0f172a; /* Tailwind slate-900-ish */
+      --white: #ffffff;
+    }
+    /* थीम को नरम गुलाबी/सफेद में एडजस्ट करना, लेकिन रात का फील रखना */
+    html, body {
+      height: 100%;
+      background: #1a001a; /* डार्क पर्पल/पिंक नाइट */
+      overflow-x: hidden;
+    }
+    /* लेयरिंग */
+    .layer-stars { z-index: 0; }
+    .layer-orbs { z-index: 1; }
+    .layer-content { z-index: 2; }
+    .layer-modal { z-index: 50; }
+    .layer-mascot { z-index: 40; }
+    /* ---------- लेयर 1: एनिमेटेड स्टार्स ---------- */
+    .stars-container {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .star {
+      position: absolute; width: 2px; height: 2px;
+      background: radial-gradient(circle, #fff 0%, #fff 60%, transparent 61%);
+      border-radius: 9999px; opacity: 0.8;
+      animation: twinkle 4s infinite ease-in-out, drift 120s linear infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1); }
+    }
+    @keyframes drift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-200px); }
+    }
+    /* ---------- लेयर 2: फ्लोटिंग ओर्ब्स / बोकेह ---------- */
+    .orbs-container {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .orb {
+      position: absolute; border-radius: 9999px; filter: blur(8px);
+      opacity: 0.25; mix-blend-mode: screen;
+      animation: floatUp var(--duration, 28s) linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) translateX(0); }
+      100% { transform: translateY(-30vh) translateX(0); }
+    }
+    /* ---------- ग्लो & बटन एनिमेशन ---------- */
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+    }
+    .btn-pulse-glow {
+      box-shadow:
+        0 0 0px 0 rgba(245, 158, 11, 0.6),
+        0 10px 20px rgba(249, 168, 212, 0.25),
+        inset 0 0 10px rgba(255, 255, 255, 0.15);
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%   { box-shadow: 0 0 0px 0 rgba(245, 158, 11, 0.5), 0 10px 20px rgba(249, 168, 212, 0.25), inset 0 0 10px rgba(255,255,255,0.15); }
+      50%  { box-shadow: 0 0 25px 8px rgba(245, 158, 11, 0.5), 0 15px 30px rgba(249, 168, 212, 0.35), inset 0 0 16px rgba(255,255,255,0.25); }
+      100% { box-shadow: 0 0 0px 0 rgba(245, 158, 11, 0.5), 0 10px 20px rgba(249, 168, 212, 0.25), inset 0 0 10px rgba(255,255,255,0.15); }
+    }
+    
+    .btn-next-pulse {
+      animation: pulseNext 2s ease-in-out infinite;
+    }
+    @keyframes pulseNext {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 15px 0px var(--soft-pink); }
+      50% { transform: scale(1.05); box-shadow: 0 0 25px 8px var(--soft-pink); }
+    }
+    /* ---------- SPA पेज ट्रांजीशन ---------- */
+    .page-content {
+      display: none;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .page-content.active {
+      display: block;
+    }
+    .page-content.exiting {
+      animation: fadeOut 0.5s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-20px); }
+    }
+    /* ---------- डेकोरेटिव सॉफ्ट लाइट ओवरले ---------- */
+    .aurora {
+      position: fixed; inset: -10% -10% auto -10%; height: 60vh;
+      background:
+        radial-gradient(50% 60% at 10% 30%, rgba(249,168,212,0.18) 0%, transparent 60%),
+        radial-gradient(40% 50% at 80% 20%, rgba(245,158,11,0.15) 0%, transparent 60%);
+      filter: blur(20px); pointer-events: none; z-index: 0;
+    }
+    /* ---------- यूटिलिटी ---------- */
+    .fancy {
+      font-family: 'Great Vibes', cursive;
+    }
+    .body-font {
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    }
+    .no-select {
+      -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+    
+    /* ---------- कस्टम कंपोनेंट्स ---------- */
+    
+    /* लॉगिन फॉर्म */
+    .login-input {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--soft-pink);
+      color: var(--white);
+      transition: all 0.3s ease;
+    }
+    .login-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .login-input:focus {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+      outline: none;
+    }
+    /* स्क्रैच कार्ड्स */
+    .scratch-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .scratch-card {
+      aspect-ratio: 3 / 4;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .scratch-card .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .card-front {
+      background: linear-gradient(135deg, #fde68a, #f59e0b, #fde68a);
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px #f59e0b, inset 0 0 10px rgba(255,255,255,0.5);
+      color: #422006;
+      font-size: 2.5rem;
+    }
+    .card-back {
+      background: linear-gradient(135deg, #f9a8d4, #f472b6);
+      color: white;
+      transform: rotateY(180deg);
+      font-size: 1rem;
+      padding: 10px;
+      text-align: center;
+    }
+    .scratch-card.revealed {
+      transform: rotateY(180deg);
+    }
+    .scratch-card.locked {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(80%);
+    }
+    /* अन्या-स्टाइल मैस्कॉट गाइड */
+    #mascot-guide {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      transition: all 0.5s ease;
+      display: none; /* JS द्वारा दिखाया जाएगा */
+    }
+    #mascot-guide.active {
+      display: block;
+      animation: mascotHopIn 0.5s ease;
+    }
+    @keyframes mascotHopIn {
+      from { transform: translateY(100px) scale(0.5); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    #mascot-guide img {
+      width: 100px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+    }
+    #mascot-speech-bubble {
+      position: absolute;
+      bottom: 110px;
+      right: 0;
+      background: var(--white);
+      color: var(--night);
+      padding: 10px 15px;
+      border-radius: 20px 20px 5px 20px;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      width: 200px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    #mascot-guide.active #mascot-speech-bubble {
+      opacity: 1;
+    }
+    /* गैलरी */
+    .gallery-frame {
+      background: var(--white);
+      border: 8px solid var(--white);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2), inset 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+    .gallery-frame:hover {
+      transform: scale(1.05) rotateZ(var(--rotate, 2deg));
+      box-shadow: 0 8px 25px rgba(249, 168, 212, 0.4);
+    }
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* क्विज़ */
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--soft-pink);
+      transition: all 0.3s ease;
+    }
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold);
+    }
+    
+    /* बैकग्राउंड कार्ड्स (कंटेंट के लिए) */
+    .content-card {
+      background: rgba(15, 23, 42, 0.7); /* रात का रंग, सेमी-ट्रांसपेरेंट */
+      border: 1px solid rgba(245, 158, 11, 0.4); /* गोल्डन बॉर्डर */
+      border-radius: 1.5rem; /* 24px */
+      padding: 1.5rem; /* 24px */
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(249, 168, 212, 0.2);
+    }
+    /* "Make a Wish" डिस्प्ले एरिया */
+    #wish-display-area {
+      background: rgba(249, 168, 212, 0.1);
+      border: 1px dashed var(--soft-pink);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      color: #fce7f3; /* light pink text */
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="body-font text-gray-100 bg-gray-900 selection:bg-pink-500/30 selection:text-white">
+  <div class="stars-container layer-stars"></div>
+  <div class="aurora"></div>
+  <div class="orbs-container layer-orbs"></div>
+  <div id="mascot-guide" class="layer-mascot">
+    <div id="mascot-speech-bubble">...</div>
+    <img src="https://i.imgur.com/g8M3I1O.png" alt="Guide">
+  </div>
+  <main class="layer-content relative min-h-screen p-6 sm:p-8 lg:p-12">
+    
+    <section id="page-welcome" class="page-content active">
+      <div class="min-h-screen flex flex-col items-center justify-center text-center">
+        <h1 class="fancy text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wide drop-shadow-lg">
+          8 December
+        </h1>
+        <p class="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-pink-300">
+          Get ready for a magical birthday experience!
+        </p>
+        <div class="h-px w-24 bg-gradient-to-r from-transparent via-yellow-400/60 to-transparent mt-8"></div>
+        <button
+          data-nav="page-login"
+          class="no-select mt-12 px-8 py-4 rounded-xl text-gray-900 font-semibold gold-gradient btn-pulse-glow hover:brightness-110 active:brightness-95 transition">
+          Start the Magic ✨
+        </button>
+      </div>
+    </section>
+    <section id="page-login" class="page-content">
+      <div class="min-h-screen flex flex-col items-center justify-center text-center">
+        <h1 class="fancy text-white text-4xl sm:text-5xl md:text-6xl mb-8">
+          Welcome, Birthday Girl!
+        </h1>
+        <form id="login-form" class="w-full max-w-sm">
+          <div class="mb-6">
+            <label for="name" class="block text-left text-pink-300 text-sm font-medium mb-2">Your Name:</label>
+            <input type="text" id="name" name="name" placeholder="E.g., Arohi" required
+                   class="login-input w-full px-4 py-3 rounded-lg body-font text-lg">
+          </div>
+          <div class="mb-8">
+            <label for="password" class="block text-left text-pink-300 text-sm font-medium mb-2">Secret Password (ddmm):</label>
+            <input type="password" id="password" name="password" placeholder="Hint: Your day!" required
+                   class="login-input w-full px-4 py-3 rounded-lg body-font text-lg" inputmode="numeric" maxlength="4">
+            <p id="login-error" class="text-red-400 text-sm mt-2 h-4"></p>
+          </div>
+          <button
+            type="submit"
+            class="no-select w-full px-8 py-4 rounded-xl text-gray-900 font-semibold gold-gradient btn-pulse-glow hover:brightness-110 active:brightness-95 transition">
+            Unlock Surprises
+          </button>
+        </form>
+      </div>
+    </section>
+    <section id="page-scratch" class="page-content">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="fancy text-white text-4xl sm:text-5xl text-center mb-4">
+          Your 8 Surprises
+        </h1>
+        <p id="scratch-intro" class="text-center text-lg text-pink-300 mb-8">
+          Tap the golden cards to reveal your messages!
+        </p>
+        
+        <div id="scratch-card-grid" class="scratch-card-grid max-w-md mx-auto">
+          </div>
+        <div class="text-center mt-10 space-x-4">
+           <button data-nav="page-gallery" class="px-6 py-3 rounded-lg bg-pink-500/80 text-white hover:bg-pink-500 transition">
+             Memory Gallery 📸
+           </button>
+           <button data-nav="page-quiz" class="px-6 py-3 rounded-lg bg-purple-500/80 text-white hover:bg-purple-500 transition">
+             Take a Quiz! ❓
+           </button>
+        </div>
+        
+        <div class="text-center mt-8">
+            <button id="finish-button" data-nav="page-thankyou" class="hidden no-select px-8 py-4 rounded-xl text-gray-900 font-semibold gold-gradient btn-pulse-glow">
+              See Final Surprise!
+            </button>
+        </div>
+      </div>
+    </section>
+    <section id="page-card-1" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">A Special Birthday Wish</h2>
+        <p class="text-lg mb-6">
+          Happy Birthday, <span class="birthday-girl-name font-semibold text-pink-300">Beautiful</span>! 🌟
+          May your day be as bright as your smile and as lovely as your heart. Wishing you a year filled with love, laughter, and all the success you deserve.
+        </p>
+        <div class="wish-container"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-2" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">Why You're Amazing</h2>
+        <p class="text-lg mb-6">
+          Just a reminder that you are one of the kindest, strongest, and most wonderful people I know. 
+          Your positivity is infectious, and your strength is inspiring. Never forget how truly special you are.
+        </p>
+        <div class="wish-container"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-3" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card text-center">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">An Emoji Story For You</h2>
+        <p class="text-5xl sm:text-6xl leading-relaxed mb-6">
+          🎂🎉🥳<br>
+          👸✨💖<br>
+          🎁🥰🎈<br>
+          🎶💃🕺<br>
+          🌟😊❤
+        </p>
+        <p class="text-lg">Happy Happy Birthday, you absolute star!</p>
+        <div class="wish-container text-left"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-4" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">Remember This?</h2>
+        <p class="text-lg mb-6">
+          Remember that one time we... [यहां एक छोटी सी याद लिखें]? Thinking about it still makes me smile. 
+          Here's to creating many more amazing memories together!
+        </p>
+        <img src="https://picsum.photos/id/1018/600/400" alt="Memory" class="rounded-lg shadow-lg">
+        <div class="wish-container"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-5" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">A Little Letter...</h2>
+        <p class="text-lg mb-4">
+          My Dearest <span class="birthday-girl-name text-pink-300">...</span>,
+        </p>
+        <p class="text-lg mb-4">
+          On your special day, I just wanted to put into words how much you mean to me. 
+          [...यहां अपना हार्दिक पत्र लिखें...]
+        </p>
+        <p class="text-lg mb-6">
+          I'm so grateful to have you in my life. Happy Birthday.
+          <br>
+          With all my love,
+          <br>
+          [Your Name]
+        </p>
+        <div class="wish-container"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-6" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card text-center">
+        <h2 class="fancy text-yellow-400 text-4xl mb-6">A Quote For You</h2>
+        <blockquote class="text-2xl sm:text-3xl italic text-white leading-relaxed mb-6">
+          "Count your life by smiles, not tears. Count your age by friends, not years."
+        </blockquote>
+        <p class="text-lg">- John Lennon</p>
+        <div class="wish-container text-left"></div>
+      </div>
+    </section>
+    
+    <section id="page-card-7" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">You're Not Old...</h2>
+        <p class="text-lg mb-6">
+          ...you're just... vintage! 😉
+          <br><br>
+          Don't worry about your age, you're still younger than your next birthday. 
+          Now go on, eat the cake! And remember, calories don't count today!
+        </p>
+        <div class="wish-container"></div>
+      </div>
+    </section>
+    <section id="page-card-8" class="page-content card-page">
+      <div class="max-w-2xl mx-auto content-card text-center">
+        <h2 class="fancy text-yellow-400 text-4xl mb-4">SURPRISE!</h2>
+        <p class="text-lg mb-6">
+          A special surprise just for you!
+        </p>
+        <img src="https://media1.tenor.com/m/N1BOKfWwQ0oAAAAC/peach-goma.gif" alt="Cute GIF" class="rounded-lg shadow-lg mx-auto">
+        <div class="wish-container text-left"></div>
+      </div>
+    </section>
+    
+    <section id="page-gallery" class="page-content">
+      <div class="max-w-5xl mx-auto">
+        <h1 class="fancy text-white text-4xl sm:text-5xl text-center mb-8">
+          Memory Gallery
+        </h1>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          
+          <div class="gallery-frame" style="--rotate: 2deg;">
+            <img src="https://picsum.photos/seed/picsum1/400/400" alt="Memory 1">
+          </div>
+          <div class="gallery-frame" style="--rotate: -1deg;">
+            <img src="https://picsum.photos/seed/picsum2/400/400" alt="Memory 2">
+          </div>
+          <div class="gallery-frame" style="--rotate: 3deg;">
+            <img src="https://picsum.photos/seed/picsum3/400/400" alt="Memory 3">
+          </div>
+          <div class="gallery-frame" style="--rotate: -2deg;">
+            <img src="https://picsum.photos/seed/picsum4/400/400" alt="Memory 4">
+          </div>
+          <div class="gallery-frame" style="--rotate: 1deg;">
+            <img src="https://picsum.photos/seed/picsum5/400/400" alt="Memory 5">
+          </div>
+          <div class="gallery-frame" style="--rotate: -1deg;">
+            <img src="https://picsum.photos/seed/picsum6/400/400" alt="Memory 6">
+          </div>
+          
+        </div>
+        <div class="text-center mt-12">
+           <button data-nav="page-scratch" class="px-8 py-3 rounded-lg bg-pink-500/80 text-white hover:bg-pink-500 transition text-lg">
+             ← Back to Cards
+           </button>
+        </div>
+      </div>
+    </section>
+    <section id="page-quiz" class="page-content">
+      <div class="max-w-2xl mx-auto">
+        <h1 class="fancy text-white text-4xl sm:text-5xl text-center mb-8">
+          How Well Do You Know Her?
+        </h1>
+        
+        <div class="content-card space-y-6">
+          <div>
+            <h3 class="text-lg font-semibold text-pink-300 mb-3">1. What is her favorite color?</h3>
+            <div class="space-y-2">
+              <button class="quiz-option w-full text-left p-3 rounded-lg">A. Pink</button>
+              <button class="quiz-option w-full text-left p-3 rounded-lg">B. Black</button>
+              <button class="quiz-option w-full text-left p-3 rounded-lg">C. Blue</button>
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold text-pink-300 mb-3">2. What is her go-to comfort food?</h3>
+            <div class="space-y-2">
+              <button class="quiz-option w-full text-left p-3 rounded-lg">A. Pizza</button>
+              <button class="quiz-option w-full text-left p-3 rounded-lg">B. Ice Cream</button>
+              <button class="quiz-option w-full text-left p-3 rounded-lg">C. Chocolate</button>
+            </div>
+          </div>
+          
+          <p class="text-center text-gray-400 pt-4">(Psst... the questions will be added later!)</p>
+        </div>
+        
+        <div class="text-center mt-12">
+           <button data-nav="page-scratch" class="px-8 py-3 rounded-lg bg-pink-500/80 text-white hover:bg-pink-500 transition text-lg">
+             ← Back to Cards
+           </button>
+        </div>
+      </div>
+    </section>
+    
+    <section id="page-feedback" class="page-content">
+       <div class="max-w-2xl mx-auto">
+        <h1 class="fancy text-white text-4xl sm:text-5xl text-center mb-8">
+          Did You Like It?
+        </h1>
+        
+        <form id="feedback-form" class="content-card">
+          <p id="feedback-thanks" class="hidden text-center text-lg text-green-300 mb-4">Thank you for your feedback! ❤</p>
+          <div class="mb-6">
+            <label for="feedback-text" class="block text-pink-300 text-sm font-medium mb-2">Your thoughts:</label>
+            <textarea id="feedback-text" rows="5" class="login-input w-full px-4 py-3 rounded-lg body-font text-base" placeholder="Tell me what you loved..."></textarea>
+          </div>
+          <button
+            type="submit"
+            class="no-select w-full px-8 py-4 rounded-xl text-gray-900 font-semibold gold-gradient hover:brightness-110 active:brightness-95 transition">
+            Send Feedback
+          </button>
+        </form>
+        
+        <div class="text-center mt-12">
+           <button data-nav="page-thankyou" class="px-8 py-3 rounded-lg bg-pink-500/80 text-white hover:bg-pink-500 transition text-lg">
+             Continue →
+           </button>
+        </div>
+      </div>
+    </section>
+    <section id="page-thankyou" class="page-content">
+      <div class="min-h-screen flex flex-col items-center justify-center text-center">
+        <h1 class="fancy text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wide drop-shadow-lg">
+          Happy Birthday!
+        </h1>
+        <p class="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-pink-300 max-w-lg">
+          Thank you for exploring all the surprises! I hope this made your day a little extra special. 
+          Wishing you the happiest of birthdays, <span class="birthday-girl-name font-semibold text-white">...</span>!
+        </p>
+        
+        <div class="text-7xl mt-10 animate-bounce">
+          💖
+        </div>
+        
+        <div class="text-center mt-12">
+           <button data-nav="page-feedback" class="px-8 py-3 rounded-lg bg-purple-500/80 text-white hover:bg-purple-500 transition text-lg">
+             Leave Feedback?
+           </button>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  <div
+    id="wishModalOverlay"
+    class="layer-modal fixed inset-0 hidden items-center justify-center bg-black/70 backdrop-blur-sm px-6 sm:px-8"
+    aria-hidden="true"
+  >
+    <div
+      id="wishModalPanel"
+      class="bg-gray-800/80 border border-yellow-400/40 rounded-2xl shadow-2xl shadow-pink-500/25 max-w-lg w-full p-6 sm:p-8 text-center"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="mx-auto mb-4 w-16 h-16 rounded-full flex items-center justify-center bg-gradient-to-br from-pink-300/70 to-yellow-400/70 shadow-lg shadow-pink-500/30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.716-4.517-9.1-7.446C1.137 12.6 1 11.4 1 10.5 1 6.916 3.916 4 7.5 4c1.987 0 3.778.972 4.5 2.45C12.222 4.972 14.013 4 16 4 19.584 4 22.5 6.916 22.5 10.5c0 .9-.137 2.1-1.9 3.054C18.716 16.483 12 21 12 21z"/></svg>
+      </div>
+      <h2 class="fancy text-3xl sm:text-4xl text-white drop-shadow-lg">
+        Make a Birthday Wish!
+      </h2>
+      <form id="wish-form" class="mt-4">
+        <textarea id="wish-input" rows="4" class="login-input w-full px-4 py-3 rounded-lg body-font text-base" placeholder="Write your secret wish here..."></textarea>
+        <p id="wish-error" class="text-red-400 text-sm mt-2 h-4"></p>
+        
+        <div class="mt-6 sm:mt-8 flex gap-3 sm:gap-4 justify-center">
+          <button
+            type="button"
+            id="closeWishModalBtn"
+            class="px-5 py-2 rounded-lg bg-gray-700/80 text-white hover:bg-gray-700 transition"
+          >Cancel</button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-lg bg-yellow-400/90 text-gray-900 font-semibold hover:bg-yellow-400 transition"
+          >Save My Wish ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    // ---------- यूटिलिटीज़ ----------
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    // ---------- लेयर 1: स्टार्स ----------
+    (function createStars(){
+      const container = document.querySelector('.stars-container');
+      const starCount = 140;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = rand(1, 2.5);
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = rand(0, 100) + 'vh';
+        star.style.left = rand(0, 100) + 'vw';
+        star.style.animationDuration = ${pick([3.2, 4.4, 5.6])}s, ${rand(90, 150)}s;
+        container.appendChild(star);
+      }
+    })();
+    // ---------- लेयर 2: ओर्ब्स / बोकेह ----------
+    (function createOrbs(){
+      const container = document.querySelector('.orbs-container');
+      const orbCount = Math.floor(rand(6, 10));
+      const colors = [
+        'rgba(249, 168, 212, 0.35)', // pink-300
+        'rgba(245, 158, 11, 0.30)',  // gold
+      ];
+      for (let i = 0; i < orbCount; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'orb';
+        const size = rand(120, 240);
+        orb.style.width = size + 'px';
+        orb.style.height = size + 'px';
+        orb.style.left = rand(0, 100) + 'vw';
+        orb.style.bottom = rand(-10, 20) + 'vh';
+        orb.style.background = radial-gradient(circle, ${pick(colors)} 0%, transparent 70%);
+        orb.style.setProperty('--duration', rand(24, 36) + 's');
+        orb.style.animationDelay = rand(-20, 0) + 's';
+        orb.style.opacity = rand(0.18, 0.35);
+        container.appendChild(orb);
+      }
+    })();
+    // ---------- कोर एप्लीकेशन लॉजिक (SPA) ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- स्टेट मैनेजमेंट ---
+      let currentPageId = 'page-welcome';
+      let birthdayGirlName = localStorage.getItem('birthdayGirlName') || 'Birthday Girl';
+      // स्टेट को ट्रैक करने के लिए एक JSON स्ट्रिंग का उपयोग करें
+      let scratchedCards = JSON.parse(localStorage.getItem('scratchedCards')) || [];
+      const totalCards = 8;
+      
+      // --- DOM एलिमेंट्स ---
+      const mascot = document.getElementById('mascot-guide');
+      const mascotSpeech = document.getElementById('mascot-speech-bubble');
+      const loginForm = document.getElementById('login-form');
+      const loginError = document.getElementById('login-error');
+      const scratchGrid = document.getElementById('scratch-card-grid');
+      const finishButton = document.getElementById('finish-button');
+      const feedbackForm = document.getElementById('feedback-form');
+      const feedbackThanks = document.getElementById('feedback-thanks');
+      
+      // विश मोडल एलिमेंट्स
+      const wishModalOverlay = document.getElementById('wishModalOverlay');
+      const wishModalPanel = document.getElementById('wishModalPanel');
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const wishError = document.getElementById('wish-error');
+      const closeWishModalBtn = document.getElementById('closeWishModalBtn');
+      
+      let currentCardPage = null; // ट्रैक करता है कि कौन सा कार्ड पेज खुला है
+      // --- मैस्कॉट (गाइड) फंक्शन्स ---
+      const mascotDialogs = {
+        'page-welcome': "Welcome! Tap the button to start!",
+        'page-login': "Hehe, type your name and the secret password!",
+        'page-scratch': "Wow! 8 cards! Tap the first one!",
+        'page-card': "A lovely message! Read it and make a wish!",
+        'page-gallery': "Look at all these memories! So cute!",
+        'page-quiz': "Time for a test! Let's see how well you know...",
+        'page-feedback': "Did you like it? Let us know!",
+        'page-thankyou': "Happy Birthday again! You're the best!",
+      };
+      
+      function updateMascot(pageId) {
+        let dialog = mascotDialogs[pageId];
+        if (pageId.startsWith('page-card-')) {
+          dialog = mascotDialogs['page-card'];
+        }
+        
+        if (dialog) {
+          mascot.classList.add('active');
+          mascotSpeech.textContent = dialog;
+        } else {
+          mascot.classList.remove('active');
+        }
+      }
+      // --- पेज नेविगेशन ---
+      function showPage(pageId) {
+        if (pageId === currentPageId) return;
+        const currentPage = document.getElementById(currentPageId);
+        const nextPage = document.getElementById(pageId);
+        if (!nextPage) {
+          console.error('Page not found:', pageId);
+          return;
+        }
+        // 1. पुराने पेज को बाहर निकालें
+        if (currentPage) {
+          currentPage.classList.add('exiting');
+          currentPage.classList.remove('active');
+        }
+        // 2. नए पेज को दिखाने से पहले पुराने को हटाने के लिए थोड़ा इंतजार करें
+        setTimeout(() => {
+          if (currentPage) {
+            currentPage.classList.remove('exiting');
+          }
+          
+          // 3. नया पेज दिखाएं
+          nextPage.classList.add('active');
+          currentPageId = pageId;
+          
+          // 4. पेज-स्पेसिफिक लॉजिक चलाएं
+          runPageLogic(pageId);
+          
+          // 5. मैस्कॉट को अपडेट करें
+          updateMascot(pageId);
+          
+          // 6. टॉप पर स्क्रॉल करें
+          window.scrollTo(0, 0);
+          
+        }, 500); // यह 'fadeOut' एनीमेशन की अवधि से मेल खाना चाहिए
+      }
+      // --- पेज-स्पेसिफिक लॉजिक ---
+      function runPageLogic(pageId) {
+        // बर्थडे गर्ल का नाम सभी पेजेज पर अपडेट करें
+        document.querySelectorAll('.birthday-girl-name').forEach(el => {
+          el.textContent = birthdayGirlName;
+        });
+        
+        if (pageId === 'page-scratch') {
+          renderScratchCards();
+          checkAllScratched();
+          
+          // अगले कार्ड को हाईलाइट करें
+          const nextCardIndex = scratchedCards.length;
+          if (nextCardIndex < totalCards) {
+            const nextCardEl = document.querySelector(.scratch-card[data-card-id="${nextCardIndex + 1}"]);
+            if (nextCardEl) {
+              nextCardEl.classList.add('btn-next-pulse');
+              updateMascot('page-scratch');
+              mascotSpeech.textContent = Tap card number ${nextCardIndex + 1} next! I'm excited!;
+            }
+          } else {
+             updateMascot('page-scratch');
+             mascotSpeech.textContent = Wow, you opened them all! Check out the gallery or quiz!;
+          }
+        }
+        
+        if (pageId.startsWith('page-card-')) {
+          currentCardPage = pageId; // स्टोर करें कि कौन सा कार्ड खुला है
+          // उस पेज के लिए सहेजी गई विश को लोड करें
+          loadWishForPage(pageId);
+        }
+      }
+      
+      // --- नेविगेशन इवेंट लिस्नर ---
+      document.body.addEventListener('click', (e) => {
+        // data-nav एट्रिब्यूट वाले बटन्स के लिए
+        let target = e.target.closest('[data-nav]');
+        if (target) {
+          e.preventDefault();
+          const pageId = target.getAttribute('data-nav');
+          showPage(pageId);
+        }
+        
+        // "Make a Wish" बटन के लिए
+        target = e.target.closest('.btn-make-a-wish');
+        if(target) {
+          e.preventDefault();
+          openWishModal();
+        }
+      });
+      // --- लॉगिन लॉजिक ---
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const pass = document.getElementById('password').value;
+        
+        // पासवर्ड को '0812' पर हार्डकोड करें
+        if (pass === '0812' && name.trim() !== '') {
+          birthdayGirlName = name.trim();
+          localStorage.setItem('birthdayGirlName', birthdayGirlName);
+          showPage('page-scratch');
+        } else {
+          loginError.textContent = 'Oops! Wrong password or name.';
+          loginForm.classList.add('animate-shake');
+          setTimeout(() => {
+            loginError.textContent = '';
+            loginForm.classList.remove('animate-shake');
+          }, 2000);
+        }
+      });
+      // --- स्क्रैच कार्ड लॉजिक ---
+      function renderScratchCards() {
+        scratchGrid.innerHTML = ''; // ग्रिड को साफ़ करें
+        
+        const cardBacks = [
+          "Birthday Wish", "Appreciation", "Emoji Message", "Memories",
+          "A Letter", "Special Quote", "Funny Message", "Surprise!"
+        ];
+        
+        for (let i = 1; i <= totalCards; i++) {
+          const card = document.createElement('div');
+          card.className = 'scratch-card';
+          card.dataset.cardId = i;
+          
+          const isRevealed = scratchedCards.includes(i);
+          const isLocked = !isRevealed && i > scratchedCards.length + 1;
+          
+          if (isRevealed) {
+            card.classList.add('revealed');
+          }
+          if (isLocked) {
+            card.classList.add('locked');
+          }
+          
+          card.innerHTML = `
+            <div class="card-face card-front">
+              ${i}
+              ${isLocked ? '🔒' : (isRevealed ? '💖' : '✨')}
+            </div>
+            <div class="card-face card-back">${cardBacks[i-1]}</div>
+          `;
+          
+          card.addEventListener('click', () => {
+            if (isLocked) {
+              updateMascot('page-scratch');
+              mascotSpeech.textContent = "Whoops! You have to open the other cards first!";
+              return;
+            }
+            
+            if (!isRevealed) {
+              scratchedCards.push(i);
+              localStorage.setItem('scratchedCards', JSON.stringify(scratchedCards));
+              card.classList.add('revealed');
+            }
+            
+            // 1 सेकंड के फ्लिप एनीमेशन के बाद पेज पर नेविगेट करें
+            setTimeout(() => {
+              showPage(page-card-${i});
+            }, 600);
+          });
+          
+          scratchGrid.appendChild(card);
+        }
+        
+        // सभी कार्ड पेजेज में "Make a Wish" बटन और बैक बटन जोड़ें
+        document.querySelectorAll('.card-page').forEach(page => {
+          if (page.querySelector('.card-nav-buttons')) return; // पहले से जोड़ा गया हो तो दोबारा न जोड़ें
+          
+          const wishContainer = page.querySelector('.wish-container');
+          wishContainer.innerHTML = `
+            <div id="wish-display-area-${page.id}" class="wish-display-area hidden">
+              <span class="font-semibold text-white">Your Wish:</span>
+              <p id="wish-text-${page.id}"></p>
+            </div>
+            <div class="card-nav-buttons text-center mt-12 space-x-4">
+              <button data-nav="page-scratch" class="px-6 py-3 rounded-lg bg-gray-600/80 text-white hover:bg-gray-600 transition">
+                ← Back to Cards
+              </button>
+              <button class="btn-make-a-wish no-select px-6 py-3 rounded-xl text-gray-900 font-semibold gold-gradient btn-pulse-glow hover:brightness-110">
+                Make a Wish 💖
+              </button>
+            </div>
+          `;
+        });
+      }
+      
+      function checkAllScratched() {
+        if (scratchedCards.length === totalCards) {
+          finishButton.classList.remove('hidden');
+        }
+      }
+      // --- "मेक अ विश" मोडल लॉजिक ---
+      function openWishModal() {
+        wishError.textContent = '';
+        wishInput.value = ''; // इनपुट साफ़ करें
+        wishModalOverlay.classList.remove('hidden');
+        wishModalOverlay.classList.add('flex');
+        wishModalPanel.classList.add('modal-enter-active'); // (CSS में modal-enter-active जोड़ना होगा)
+      }
+      
+      function closeWishModal() {
+        wishModalPanel.classList.remove('modal-enter-active'); // (CSS में modal-enter-active जोड़ना होगा)
+        wishModalOverlay.classList.add('hidden');
+        wishModalOverlay.classList.remove('flex');
+      }
+      
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wishText = wishInput.value.trim();
+        if (wishText === '') {
+          wishError.textContent = 'Please write a wish!';
+          return;
+        }
+        
+        // विश को पेज-स्पेसिफिक की (key) के साथ localStorage में सहेजें
+        localStorage.setItem(wish_${currentCardPage}, wishText);
+        
+        // इसे तुरंत पेज पर दिखाएं
+        displayWish(currentCardPage, wishText);
+        
+        closeWishModal();
+      });
+      
+      function loadWishForPage(pageId) {
+        const savedWish = localStorage.getItem(wish_${pageId});
+        if (savedWish) {
+          displayWish(pageId, savedWish);
+        } else {
+          // यदि कोई विश नहीं है, तो डिस्प्ले एरिया को छिपा दें
+          const displayArea = document.getElementById(wish-display-area-${pageId});
+          if (displayArea) displayArea.classList.add('hidden');
+        }
+      }
+      
+      function displayWish(pageId, wishText) {
+          const displayArea = document.getElementById(wish-display-area-${pageId});
+          const wishTextEl = document.getElementById(wish-text-${pageId});
+          
+          if(displayArea && wishTextEl) {
+            wishTextEl.textContent = wishText;
+            displayArea.classList.remove('hidden');
+          }
+      }
+      
+      closeWishModalBtn.addEventListener('click', closeWishModal);
+      wishModalOverlay.addEventListener('click', (e) => {
+        if (e.target === wishModalOverlay) closeWishModal();
+      });
+      
+      // --- फीडबैक लॉजिक ---
+      feedbackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById('feedback-text').value;
+        if (feedback.trim() !== '') {
+          localStorage.setItem('birthdayFeedback', feedback);
+          feedbackForm.classList.add('hidden');
+          feedbackThanks.classList.remove('hidden');
+        }
+      });
+      // --- इनिशियलाइज़ेशन ---
+      // पेज को इनिशियलाइज़ करें
+      const initialPage = localStorage.getItem('birthdayGirlName') ? 'page-scratch' : 'page-welcome';
+      showPage(initialPage);
+      
+    }); // DOMContentLoaded समाप्त
+  </script>
+</body>
+</html>
